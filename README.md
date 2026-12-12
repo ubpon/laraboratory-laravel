@@ -11,12 +11,8 @@ after the response has been delivered.
 
 Requires PHP 8.1 or newer and Laravel 8.83+, 9.1+, 10, 11, 12 or 13. Guzzle 7 and 8 both work.
 
-The package is not on Packagist, so tell Composer where the repository is first. Until a
-version is tagged, install the `main` branch:
-
 ```bash
-composer config repositories.laboratory vcs https://github.com/ubpon/laraboratory-laravel.git
-composer require laboratory/laravel-monitoring:dev-main
+composer require laboratory/laravel-monitoring
 php artisan vendor:publish --tag=laboratory-config   # optional
 ```
 
