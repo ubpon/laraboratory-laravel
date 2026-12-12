@@ -2,6 +2,7 @@
 
 namespace Laboratory\Monitoring\Tests;
 
+use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Sleep;
 use Laboratory\Monitoring\MonitoringServiceProvider;
@@ -13,8 +14,16 @@ abstract class TestCase extends Orchestra
     {
         parent::setUp();
 
-        Sleep::fake();
-        Http::preventStrayRequests();
+        if (class_exists(Sleep::class)) {
+            Sleep::fake();
+        }
+        // Laravel 8 and early 9 do not share the factory, so Http::fake() would miss the SDK's instance.
+        if (! $this->app->bound(HttpFactory::class)) {
+            $this->app->instance(HttpFactory::class, Http::getFacadeRoot());
+        }
+        if (method_exists(HttpFactory::class, 'preventStrayRequests')) {
+            Http::preventStrayRequests();
+        }
     }
 
     protected function getPackageProviders($app): array

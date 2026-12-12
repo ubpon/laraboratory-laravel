@@ -5,16 +5,16 @@
     "license": "proprietary",
     "keywords": ["laravel", "monitoring", "error-reporting", "laboratory"],
     "require": {
-        "php": "^8.2",
-        "illuminate/console": "^11.0|^12.0|^13.0",
-        "illuminate/contracts": "^11.0|^12.0|^13.0",
-        "illuminate/http": "^11.0|^12.0|^13.0",
-        "illuminate/support": "^11.0|^12.0|^13.0",
-        "guzzlehttp/guzzle": "^7.8"
+        "php": "^8.1",
+        "illuminate/console": "^8.83|^9.1|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^8.83|^9.1|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^8.83|^9.1|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^8.83|^9.1|^10.0|^11.0|^12.0|^13.0",
+        "guzzlehttp/guzzle": "^7.2|^8.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^9.0|^10.0|^11.0",
-        "phpunit/phpunit": "^11.0|^12.0"
+        "orchestra/testbench": "^6.24|^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^9.6|^10.0|^11.0|^12.0"
     },
     "autoload": {
         "psr-4": {

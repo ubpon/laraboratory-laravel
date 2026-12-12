@@ -31,7 +31,13 @@ class CorrelateRequest
                 $this->monitor->addBreadcrumb('http', $request->getMethod().' /'.ltrim($request->path(), '/'));
             }
 
-            Log::shareContext(['request_id' => $id]);
+            $log = Log::getFacadeRoot();
+            if (method_exists($log, 'shareContext')) {
+                $log->shareContext(['request_id' => $id]);
+            } else {
+                // Laravel 8: only the default channel can carry context.
+                $log->withContext(['request_id' => $id]);
+            }
         } catch (Throwable) {
             // never break the request
         }

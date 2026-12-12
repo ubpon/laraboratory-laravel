@@ -123,8 +123,12 @@ class HttpTransport
                     ->acceptJson()
                     ->asJson()
                     ->withHeaders($headers + ['User-Agent' => 'laboratory-laravel-monitoring/1.0'])
-                    ->timeout(max(0.1, (float) ($this->config['timeout'] ?? 2)))
-                    ->connectTimeout(max(0.1, (float) ($this->config['connect_timeout'] ?? 1)))
+                    // Not timeout()/connectTimeout(): older Laravel versions truncate the former to
+                    // whole seconds (0.5 becomes 0, "no limit") and Laravel 8 lacks the latter.
+                    ->withOptions([
+                        'timeout' => max(0.1, (float) ($this->config['timeout'] ?? 2)),
+                        'connect_timeout' => max(0.1, (float) ($this->config['connect_timeout'] ?? 1)),
+                    ])
                     ->post($url, $body);
             } catch (ConnectionException $e) {
                 $response = null;
@@ -157,7 +161,7 @@ class HttpTransport
             }
 
             if ($attempt < $retries && $wait > 0) {
-                Sleep::usleep((int) ($wait * 1_000_000));
+                $this->sleep((int) ($wait * 1_000_000));
             }
         }
 
@@ -201,6 +205,18 @@ class HttpTransport
         } catch (Throwable) {
             // ignore
         }
+    }
+
+    private function sleep(int $microseconds): void
+    {
+        // Illuminate\Support\Sleep only exists in later Laravel 10 releases and up.
+        if (class_exists(Sleep::class)) {
+            Sleep::usleep($microseconds);
+
+            return;
+        }
+
+        usleep($microseconds);
     }
 
     private function retryAfter(Response $response): ?float

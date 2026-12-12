@@ -1,7 +1,7 @@
 # Laboratory Monitoring for Laravel
 
 Client SDK that reports exceptions, failed jobs, failed scheduled tasks, heartbeats and
-releases from a Laravel 11, 12 or 13 application to a Laboratory server.
+releases from a Laravel 8 to 13 application to a Laboratory server.
 
 The SDK is built so it never breaks the host application: every hook is wrapped in
 `try/catch`, network calls use short timeouts, and events are buffered in memory and sent
@@ -9,8 +9,14 @@ after the response has been delivered.
 
 ## Installation
 
+Requires PHP 8.1 or newer and Laravel 8.83+, 9.1+, 10, 11, 12 or 13. Guzzle 7 and 8 both work.
+
+The package is not on Packagist, so tell Composer where the repository is first. Until a
+version is tagged, install the `main` branch:
+
 ```bash
-composer require laboratory/laravel-monitoring
+composer config repositories.laboratory vcs https://github.com/ubpon/laraboratory-laravel.git
+composer require laboratory/laravel-monitoring:dev-main
 php artisan vendor:publish --tag=laboratory-config   # optional
 ```
 

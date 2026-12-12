@@ -19,7 +19,27 @@ class ReliabilityTest extends TestCase
         $this->assertSame(0, $this->app->make(Monitor::class)->flush());
 
         Http::assertSentCount(3);
-        Sleep::assertSleptTimes(2);
+        if (class_exists(Sleep::class)) {
+            Sleep::assertSleptTimes(2);
+        }
+    }
+
+    public function test_sub_second_timeouts_are_not_truncated(): void
+    {
+        config(['laboratory.timeout' => 0.5, 'laboratory.connect_timeout' => 0.25]);
+        $sent = [];
+        Http::fake(function ($request, $options) use (&$sent) {
+            $sent = $options;
+
+            return Http::response([], 202);
+        });
+
+        report(new RuntimeException('x'));
+        $this->assertSame(1, $this->app->make(Monitor::class)->flush());
+
+        // An integer cast would turn 0.5 into 0, which Guzzle reads as "wait forever".
+        $this->assertSame(0.5, $sent['timeout']);
+        $this->assertSame(0.25, $sent['connect_timeout']);
     }
 
     public function test_recovers_after_transient_failure(): void
@@ -53,7 +73,9 @@ class ReliabilityTest extends TestCase
         report(new RuntimeException('x'));
         $this->assertSame(1, $this->app->make(Monitor::class)->flush());
 
-        Sleep::assertSlept(fn ($duration) => (int) $duration->totalMicroseconds === 1_000_000);
+        if (class_exists(Sleep::class)) {
+            Sleep::assertSlept(fn ($duration) => (int) $duration->totalMicroseconds === 1_000_000);
+        }
     }
 
     public function test_long_retry_after_pauses_delivery(): void
