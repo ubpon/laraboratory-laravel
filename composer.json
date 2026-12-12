@@ -1,0 +1,47 @@
+{
+    "name": "laboratory/laravel-monitoring",
+    "description": "Laravel client SDK for LABORATORY: exception, queue and scheduler failure reporting, request correlation, health and release tracking.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": ["laravel", "monitoring", "error-reporting", "laboratory"],
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Laboratory\\Monitoring\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Laboratory\\Monitoring\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Laboratory\\Monitoring\\MonitoringServiceProvider"
+            ],
+            "aliases": {
+                "Laboratory": "Laboratory\\Monitoring\\Facades\\Laboratory"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
